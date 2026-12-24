@@ -124,6 +124,8 @@ def goi_y(chu_de: str, so_luong: int = 12, chi_thanh_ngu: bool = False) -> list[
         diem = 0
         for cot, he_so in (("ngu_canh", 3), ("tu", 2), ("gan_nghia", 1), ("nghia", 1)):
             cac_cum = [set(dang(x).split()) for x in tach(m[cot])]
+            if cot == "ngu_canh":  # "lời chúc Tết" phải khớp cả "lời chúc" lẫn "Tết"
+                cac_cum = [set().union(*cac_cum)]
             diem += he_so * max((len(tieng & c) for c in cac_cum), default=0)
         if diem:
             ket_qua.append((diem, m))
