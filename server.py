@@ -83,9 +83,14 @@ def main() -> None:
     if not HTTP:
         mcp.run()
         return
-    khoa = os.environ.get("MCP_KHOA", "")
-    if not re.fullmatch(r"[A-Za-z0-9_-]{24,}", khoa):
-        sys.exit("Hãy đặt MCP_KHOA dài từ 24 ký tự (chữ, số, - hoặc _) để người lạ không dùng được máy chủ.")
+    # Bỏ khoảng trắng và dấu ngoặc kép hay bị dính khi dán khóa vào trang cài đặt.
+    khoa = os.environ.get("MCP_KHOA", "").strip().strip("\"'").strip()
+    if not khoa:
+        sys.exit("LỖI: chưa có biến môi trường MCP_KHOA (hoặc đang để trống). Kiểm tra lại tên biến và giá trị.")
+    if len(khoa) < 24:
+        sys.exit(f"LỖI: MCP_KHOA mới có {len(khoa)} ký tự, cần ít nhất 24.")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", khoa):
+        sys.exit("LỖI: MCP_KHOA có ký tự không dùng được. Chỉ dùng chữ không dấu, số, dấu - hoặc _, viết liền.")
     import uvicorn
 
     app = mcp.streamable_http_app(
