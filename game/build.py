@@ -12,4 +12,4 @@ for ten, tep in (("Baloo 2", "baloo-2"), ("Nunito", "nunito")):
         css += f"@font-face{{font-family:'{ten}';font-weight:400 800;font-display:block;{vung}src:url(data:font/woff2;base64,{b64}) format('woff2')}}\n"
 trang = (goc / "nguon.html").read_text("utf-8")
 assert "/*PHONG*/" in trang
-(goc / "chieu-thong-tha.html").write_text(trang.replace("/*PHONG*/", css), "utf-8")
+(goc / "sau-rieng-no.html").write_text(trang.replace("/*PHONG*/", css), "utf-8")
